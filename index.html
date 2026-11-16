@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL CARTEL ¡VIVA LOCO! — Menu</title>
+<meta name="description" content="EL CARTEL ¡VIVA LOCO! — Mexican street food menu in English, Español and العربية.">
+<meta property="og:title" content="EL CARTEL ¡VIVA LOCO! — Menu">
+<meta property="og:image" content="images/menu-en.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+  :root{--gold:#f0c27a;--gold-2:#e9b864;--red:#8e1b1b;--bg:#010101}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif}
+  body{min-height:100vh}
+  header{text-align:center;padding:16px 12px 4px}
+  header img{width:min(300px,72vw);height:auto;display:block;margin:0 auto}
+  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 12px 18px;position:sticky;top:0;z-index:2;background:linear-gradient(var(--bg) 70%,transparent)}
+  nav button{font:600 16px/1 inherit;font-family:inherit;color:var(--gold);background:linear-gradient(#5a0a0d,#2a0406);
+    border:2px solid var(--gold-2);border-radius:999px;padding:10px 20px;cursor:pointer;min-width:92px;
+    box-shadow:0 0 8px rgba(240,180,90,.25);transition:transform .1s,box-shadow .2s}
+  nav button:hover{box-shadow:0 0 14px rgba(240,180,90,.55)}
+  nav button[aria-pressed="true"]{background:linear-gradient(#b3161d,#6d0a0e);color:#fff3d6;box-shadow:0 0 16px rgba(240,180,90,.7)}
+  main{max-width:900px;margin:0 auto;padding:0 10px 30px}
+  figure{margin:0}
+  figure img{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--red);box-shadow:0 0 22px rgba(160,25,25,.45)}
+  .actions{text-align:center;margin-top:14px}
+  .actions a{color:var(--gold);text-decoration:none;border-bottom:1px dashed var(--gold-2);font-size:15px}
+  footer{text-align:center;color:#a88;font-size:13px;padding:10px 12px 26px}
+</style>
+</head>
+<body>
+<header>
+  <img src="images/logo.png" alt="EL CARTEL ¡VIVA LOCO! logo" width="896" height="312">
+  <h1>EL CARTEL ¡VIVA LOCO! — Menu</h1>
+</header>
+<nav aria-label="Language">
+  <button type="button" data-lang="en" lang="en">EN</button>
+  <button type="button" data-lang="es" lang="es">ES</button>
+  <button type="button" data-lang="ar" lang="ar">العربية</button>
+</nav>
+<main>
+  <figure>
+    <img id="menu" src="images/menu-en.png" alt="EL CARTEL menu in English" width="1792" height="2400">
+  </figure>
+  <p class="actions"><a id="dl" href="images/menu-en.png" download>Download menu</a></p>
+</main>
+<footer dir="ltr">© EL CARTEL ¡VIVA LOCO!</footer>
+<script>
+  const L = {
+    en:{src:"images/menu-en.png", alt:"EL CARTEL menu in English", dl:"Download menu", dir:"ltr"},
+    es:{src:"images/menu-es.png", alt:"Menú de EL CARTEL en español", dl:"Descargar menú", dir:"ltr"},
+    ar:{src:"images/menu-ar.png", alt:"قائمة EL CARTEL بالعربية", dl:"تحميل المنيو", dir:"rtl"}
+  };
+  const img = document.getElementById("menu"), dl = document.getElementById("dl");
+  function setLang(k, push){
+    if(!L[k]) k = "en";
+    const c = L[k];
+    img.src = c.src; img.alt = c.alt; dl.href = c.src; dl.textContent = c.dl;
+    if(k === "ar"){ img.removeAttribute("width"); img.removeAttribute("height"); } else { img.width = 1792; img.height = 2400; }
+    document.documentElement.lang = k; document.documentElement.dir = c.dir;
+    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === k));
+    try{ localStorage.setItem("lang", k); }catch(e){}
+    if(push) history.replaceState(null, "", "#" + k);
+  }
+  document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+  const fromHash = location.hash.slice(1);
+  let saved = null; try{ saved = localStorage.getItem("lang"); }catch(e){}
+  const nav = (navigator.language || "en").slice(0,2);
+  setLang(L[fromHash] ? fromHash : (saved || (L[nav] ? nav : "en")), false);
+  ["en","es","ar"].forEach(k => { const i = new Image(); i.src = L[k].src; });
+</script>
+</body>
+</html>
