@@ -31,4 +31,4 @@ No build step, no dependencies — plain HTML/CSS/JS.
 
 All prices are in Saudi riyals (SAR).
 
-Menu images are rendered from `render2/menus.py` + `render2/build.py` (kept outside this repo).
+Menu images are rendered (light theme matching the owner's printed menu) from `render3/menus.py` + `render3/build.py` (kept outside this repo).
