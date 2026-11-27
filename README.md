@@ -8,12 +8,12 @@ Static menu site for **EL CARTEL ¡VIVA LOCO!** (Mexican street food), with the 
 | File | Description |
 |---|---|
 | `index.html` | Single-page site: logo, language switcher (EN / ES / IT / العربية / اردو / हिन्दी), menu image, text version |
-| `images/menu-en.png` | English menu |
-| `images/menu-es.png` | Spanish menu |
-| `images/menu-it.png` | Italian menu |
-| `images/menu-ar.png` | Arabic menu |
-| `images/menu-ur.png` | Urdu (RTL) menu |
-| `images/menu-hi.png` | Hindi menu |
+| `images/menu-en.jpg` | English menu |
+| `images/menu-es.jpg` | Spanish menu |
+| `images/menu-it.jpg` | Italian menu |
+| `images/menu-ar.jpg` | Arabic menu (owner's original design) |
+| `images/menu-ur.jpg` | Urdu (RTL) menu |
+| `images/menu-hi.jpg` | Hindi menu |
 | `images/logo.png` | Logo cropped from the original menu |
 | `images/favicon.png` | Favicon |
 
@@ -31,4 +31,10 @@ No build step, no dependencies — plain HTML/CSS/JS.
 
 All prices are in Saudi riyals (SAR).
 
-Menu images are rendered (light theme matching the owner's printed menu) from `render3/menus.py` + `render3/build.py` (kept outside this repo).
+The Arabic image is the owner's menu design; the other languages are the same design with translated text, rendered from `render4/menus4.py` + `render4/build.py` (kept outside this repo).
+
+`index.html` adds a light CSS steam animation over the hot dishes (disabled for `prefers-reduced-motion`) and, on `#hi` only, an animated mascot (`images/character-hi.png`).
+
+## Current menu (SAR)
+
+Mexican Burrito 35 · Quesadilla 35 · Taco 35 · Seasoned Loco Fries 25 · Red Rozo 30 · Mexican Pasta 30 · Pizza 25 · Halal Tequila (non-alcoholic) 25 / 40 · Kinza 5 · Water 3
